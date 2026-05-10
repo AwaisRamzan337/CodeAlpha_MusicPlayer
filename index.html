@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GrooveBox | Music Player</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <div class="app" id="app">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">🎧 <span>Groove</span>Box</div>
+        <div class="header-actions">
+          <button class="icon-btn" id="sleepTimerBtn" title="Sleep Timer">⏲️</button>
+          <button class="icon-btn" id="themeToggle" title="Toggle Theme">🌙</button>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" id="searchInput" placeholder="Search songs, artists..."/>
+        <button class="clear-search" id="clearSearch">✕</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="all">All</button>
+        <button class="tab" data-tab="favorites">❤️</button>
+        <button class="tab" data-tab="recent">🕒</button>
+        <button class="tab" data-tab="queue">📋</button>
+      </div>
+
+      <div class="mood-filter">
+        <button class="mood-btn active" data-mood="all">All</button>
+        <button class="mood-btn" data-mood="happy">😊</button>
+        <button class="mood-btn" data-mood="sad">😢</button>
+        <button class="mood-btn" data-mood="workout">💪</button>
+        <button class="mood-btn" data-mood="chill">😌</button>
+      </div>
+
+      <ul class="playlist" id="playlist"></ul>
+
+      <!-- Sidebar Footer -->
+      <div class="sidebar-footer">
+        <p>Built by <span>Muhammad Awais Ramzan</span></p>
+        <p class="sidebar-footer-sub">CodeAlpha Internship • 2026</p>
+      </div>
+    </aside>
+
+    <!-- ===== MAIN PLAYER ===== -->
+    <main class="player" id="mainPlayer">
+
+      <div class="dynamic-bg" id="dynamicBg"></div>
+
+      <!-- Top Bar -->
+      <div class="player-topbar">
+        <div class="now-playing-label">▶ NOW PLAYING</div>
+        <div class="player-actions">
+          <button class="icon-btn sm" id="shuffleBtn" title="Shuffle">🔀</button>
+          <button class="icon-btn sm" id="repeatBtn" title="Repeat">🔁</button>
+        </div>
+      </div>
+
+      <!-- Album + Info Row -->
+      <div class="player-main-row">
+
+        <!-- Album Art -->
+        <div class="album-container" id="albumContainer">
+          <div class="album-ring"></div>
+          <div class="album-art" id="albumArt">
+            <span class="album-emoji" id="albumEmoji">🎵</span>
+            <div class="wave-container">
+              <div class="wave-bar"></div><div class="wave-bar"></div>
+              <div class="wave-bar"></div><div class="wave-bar"></div>
+              <div class="wave-bar"></div><div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+            </div>
+          </div>
+          <div class="ripple-ring" id="rippleRing"></div>
+        </div>
+
+        <!-- Song Details -->
+        <div class="song-details">
+          <div class="song-title-wrap">
+            <h2 class="song-title" id="songTitle">Select a Song</h2>
+            <button class="fav-btn" id="favBtn">🤍</button>
+          </div>
+          <p class="song-artist" id="songArtist">— Artist —</p>
+          <p class="song-meta" id="songMeta">Album • Mood</p>
+
+          <!-- Stats -->
+          <div class="song-stats">
+            <div class="stat-item">
+              <span class="stat-icon">⏱</span>
+              <span id="duration">0:00</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-icon">🎵</span>
+              <span id="songGenre">Music</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-icon">🔊</span>
+              <span id="volDisplay">70%</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Visualizer -->
+      <canvas class="visualizer" id="visualizer" width="500" height="48"></canvas>
+
+      <!-- Progress -->
+      <div class="progress-section">
+        <span class="time" id="currentTime">0:00</span>
+        <div class="progress-bar" id="progressBar">
+          <div class="progress-fill" id="progressFill"></div>
+          <div class="progress-thumb" id="progressThumb"></div>
+        </div>
+        <span class="time" id="duration2">0:00</span>
+      </div>
+
+      <!-- Main Controls -->
+      <div class="controls">
+        <button class="ctrl-btn" id="prevBtn" title="Previous">⏮</button>
+        <button class="ctrl-btn play-btn" id="playBtn">▶️</button>
+        <button class="ctrl-btn" id="nextBtn" title="Next">⏭</button>
+      </div>
+
+      <!-- Volume -->
+      <div class="volume-section">
+        <span class="vol-icon" id="volIcon">🔊</span>
+        <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="70"/>
+        <span class="vol-label" id="volLabel">70%</span>
+      </div>
+
+      <!-- EQ -->
+      <div class="eq-section">
+        <span class="eq-label">🎚 Bass</span>
+        <input type="range" class="eq-slider" id="bassSlider" min="-10" max="10" value="0"/>
+        <span class="eq-label">Treble</span>
+        <input type="range" class="eq-slider" id="trebleSlider" min="-10" max="10" value="0"/>
+      </div>
+
+      <!-- Lyrics -->
+      <div class="lyrics-section" id="lyricsSection">
+        <div class="lyrics-title">🎤 LYRICS <span class="lyrics-arrow">▼</span></div>
+        <div class="lyrics-text" id="lyricsText">Click to expand lyrics...</div>
+      </div>
+
+      <!-- Keyboard Hint -->
+      <div class="kb-hint">Space · N/P Skip · ↑↓ Vol · F Fav · S Shuffle · R Repeat · L Lyrics</div>
+
+      <!-- Player Footer -->
+      <div class="player-footer">
+        <span>🎧 GrooveBox</span>
+        <span>Made by <strong>Muhammad Awais Ramzan</strong> | CodeAlpha Internship © 2026</span>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Sleep Timer Modal -->
+  <div class="modal" id="sleepModal">
+    <div class="modal-box">
+      <h3>⏲️ Sleep Timer</h3>
+      <div class="timer-btns">
+        <button data-min="10">10 min</button>
+        <button data-min="20">20 min</button>
+        <button data-min="30">30 min</button>
+        <button data-min="60">60 min</button>
+        <button data-min="0">Cancel</button>
+      </div>
+      <p class="timer-status" id="timerStatus"></p>
+    </div>
+  </div>
+
+  <!-- Mini Player -->
+  <div class="mini-player" id="miniPlayer">
+    <div class="mini-progress" id="miniProgress"></div>
+    <div class="mini-info">
+      <span class="mini-emoji" id="miniEmoji">🎵</span>
+      <div>
+        <p class="mini-title" id="miniTitle">No song playing</p>
+        <p class="mini-artist" id="miniArtist">—</p>
+      </div>
+    </div>
+    <div class="mini-controls">
+      <button class="mini-btn" id="miniPrev">⏮</button>
+      <button class="mini-btn" id="miniPlay">▶️</button>
+      <button class="mini-btn" id="miniNext">⏭</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
